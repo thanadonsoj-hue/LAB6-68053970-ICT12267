@@ -1,0 +1,263 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: white;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  width: 100%;
+  padding: 18px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.4s;
+  z-index: 100;
+}
+
+.navbar.scrolled {
+  background: rgba(15,15,15,0.95);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  color: #e50914;
+  letter-spacing: 2px;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.nav-menu li:hover {
+  opacity: 1;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search {
+  background: transparent;
+  border: 1px solid #444;
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+  transition: 0.3s;
+}
+
+.search:focus {
+  border-color: white;
+  outline: none;
+}
+
+.profile {
+  width: 30px;
+  height: 30px;
+  background: #666;
+  border-radius: 4px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  height: 100vh;
+  background: url("AAAABXH1B13Ie_qDevhpi_S6c432oEU4w8BoZQoJypep0RH3BotLJLVD-vrakP4wAWh9bGghTPo92jKZf22NLtSol4pvIXt5Oe9Q7lL6.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  position: relative;
+}
+
+/* 🔥 ปรับตรงนี้ให้ภาพชัดขึ้น */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.5) 20%,
+    rgba(0,0,0,0.3) 50%,
+    transparent 80%
+  );
+}
+
+.hero-content {
+  position: relative;
+  max-width: 550px;
+}
+
+.hero-sub {
+  color: #bbb;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  line-height: 1.6;
+  margin-bottom: 25px;
+  color: #ddd;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+.primary {
+  background: white;
+  color: black;
+}
+
+.primary:hover {
+  background: #ddd;
+}
+
+.secondary {
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.secondary:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* ===== Movie Section ===== */
+.movies {
+  padding: 60px 80px;
+}
+
+.movies h2 {
+  margin: 40px 0 15px;
+  font-weight: 500;
+}
+
+.movie-row {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.movie-row::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-row img {
+  width: 300px;
+  border-radius: 8px;
+  transition: transform 0.4s ease, box-shadow 0.4s;
+  cursor: pointer;
+}
+
+.movie-row img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* ===== เพิ่มรองรับข้อความทับรูป ===== */
+
+.movie-row img {
+  position: relative;
+  display: block;
+}
+
+.movie-card {
+  position: relative;
+  min-width: 300px;
+}
+
+.movie-card img {
+  width: 100%;
+  display: block;
+}
+
+.card-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+.card-text h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.card-text span {
+  font-size: 12px;
+  color: #ccc;
+}
+.footer {
+  background: #0b0b0b;
+  color: #ccc;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 40px;
+  border-top: 1px solid #222;
+}
+
+.footer p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.socials {
+  margin-top: 15px;
+}
+
+.socials img {
+  width: 42px;
+  margin: 0 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.socials img:hover {
+  transform: scale(1.15);
+}
+/* ===== ทำโปสเตอร์ให้ใหญ่ขึ้น ===== */
+
+.movie-card {
+  min-width: 280px !important;   /* เดิม 240 → ขยาย */
+}
+
+.movie-card img {
+  height: 400px !important;      /* เดิม 340 → ใหญ่ขึ้น */
+}
+
+/* ขยาย gap ระหว่างโปสเตอร์ให้ดูโปร */
+.movie-row {
+  gap: 20px !important;
+}
